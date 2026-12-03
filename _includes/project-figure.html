@@ -1,0 +1,4 @@
+﻿<figure class="gallery-diagram project-figure">
+  <img src="{{ include.figure.image | relative_url }}" alt="{{ include.figure.alt | escape }}" />
+  {% if include.figure.caption %}<figcaption>{{ include.figure.caption | escape }}</figcaption>{% endif %}
+</figure>

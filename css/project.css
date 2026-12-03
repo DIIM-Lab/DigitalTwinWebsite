@@ -725,3 +725,5 @@ a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 .project-prose > ul strong { color: var(--text-primary); }
 .project-prose > .project-section { margin-top: 4rem; }
 .project-prose > .project-tool { margin-bottom: 4rem; }
+
+.project-figure { margin-top: 1.5rem; margin-bottom: 1.5rem; }

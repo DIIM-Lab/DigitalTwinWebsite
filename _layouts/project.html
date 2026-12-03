@@ -40,7 +40,7 @@
           <li>
             <a
               href="https://mislab.ca/"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="nav__link"
               >Main Lab Site</a
             >
@@ -69,7 +69,7 @@
         </h1>
 
         <p class="project-hero__author">
-          By <strong>{{ page.byline | escape }}</strong>{% if page.journal %} · Published in <strong>{{ page.journal | escape }}</strong>{% endif %}
+          By <strong>{{ page.byline | escape }}</strong>{% if page.journal %} · {{ page.journal_status | default: "Published in" | escape }} <strong>{{ page.journal | escape }}</strong>{% endif %}
         </p>
       </div>
     </section>
@@ -107,25 +107,25 @@
         <div class="footer__links">
           <a
             href="https://mislab.ca/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             class="footer__link"
             >Main Lab Website</a
           >
           <a
             href="https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             class="footer__link"
             >YouTube Channel</a
           >
           <a
             href="https://www.uoguelph.ca/engineering/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             class="footer__link"
             >College of Engineering</a
           >
           <a
             href="https://www.uoguelph.ca/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             class="footer__link"
             >University of Guelph</a
           >

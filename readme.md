@@ -1,44 +1,59 @@
 # Human Digital Twin Research | MIS Lab
 
-A GitHub Pages site for Human Digital Twin and collaborative manufacturing research at the Manufacturing and Intelligent Systems Lab, University of Guelph.
+A GitHub Pages site for Human Digital Twin and collaborative manufacturing research at the Manufacturing and Intelligent Systems Lab, University of Guelph. The configured custom domain is `humandt.mislab.ca`.
 
-## Structure
+## Pages
 
-- `index.html` — home page; it automatically displays project pages marked `show_on_home: true`. Existing external project cards remain in the home page HTML.
-- `modeling/index.md` — modeling project content and its metadata. Its permalink is `/modeling/`.
-- `_templates/project.md` — copy-and-fill starter for a new project.
-- `_layouts/project.html` — shared project page layout.
-- `_includes/project-*.html` — reusable gallery, tool, author, and publication components.
-- `css/variables.css` — shared colors and design variables; `css/styles.css` styles the home page and `css/project.css` styles project pages.
+| Project | Page URL | Content file |
+| --- | --- | --- |
+| Human Digital Twin modelling and simulation | `/modeling/` | `modeling/index.md` |
+| LightPose | `/lightpose/` | `lightpose/index.md` |
+| PRECNet | `/precnet/` | `precnet/index.md` |
+| Gated MLP | `/gatedmlp/` | `gatedmlp/index.md` |
+| Mutual trust | `/trust/` | `trust/index.md` |
+
+Each project has one Markdown file containing its text, page metadata, and homepage card details. The homepage (`index.html`) generates cards from pages with `show_on_home: true`; `home_order` sets their order.
+
+## Files
+
+- `_templates/project.md` — starter to copy for a new project; this folder is not published by Jekyll.
+- `_layouts/project.html` — shared project-page header, navigation, and footer.
+- `_includes/project-*.html` — shared homepage card, gallery, figure, tool, author, and publication components.
+- `css/variables.css` — shared design variables; `css/styles.css` styles the homepage and `css/project.css` styles project pages.
 - `js/main.js` — shared navigation and animation behavior.
-- `images/` — shared images and project-specific image folders.
-- `CNAME` — custom domain configuration for GitHub Pages.
+- `images/` — homepage images and folders containing project-specific figures.
+- `_config.yml`, `Gemfile`, and `Gemfile.lock` — Jekyll configuration and dependencies.
+- `CNAME` — the GitHub Pages custom domain; it must agree with Pages settings and DNS.
 
-## Editing the modeling page
+## Edit a project
 
-Edit the prose in `modeling/index.md` using Markdown. The front matter between the `---` lines holds the title, byline, hero image, navigation, gallery, tool, authors, and publication. For example, edit a gallery item's `image`, `alt`, and `caption` together. Paths beginning with `/images/` are resolved relative to the site base URL by Jekyll.
+Open its `index.md` file. The fields between the first two `---` lines control the title, byline, card, images, navigation, and optional components. The Markdown below them contains the article text. Keep image paths such as `/images/modeling/hero.png` rooted at `/images/`; shared templates apply the Jekyll base URL.
 
-The navigation entries' `id` values must match the section IDs in the Markdown (for example, `{: #problem}`) or the IDs provided by the included components (`gallery` and `publication`). Includes such as `{% include project-gallery.html %}` determine where those components appear; omit an include and its navigation entry if a project does not need it.
+`journal_status` is optional and defaults to “Published in.” Use a value such as “Submitted to” where appropriate. For publication entries, `publication` holds one paper; `publications` holds a list. See `trust/index.md` for a list and an extra figure. A paper with no link can use `url: "#"`; replace it with a DOI or article URL once available.
 
-## Adding a project page
+The `navigation` IDs must match the IDs immediately following Markdown headings (for example `{: #problem}`) or the IDs supplied by components (`gallery` and `publication`). If a section is removed, remove its navigation entry too. Includes such as `{% include project-gallery.html %}` control where their components appear.
 
-1. Create a folder with a short name, for example `fatigue`, and copy `_templates/project.md` to `fatigue/index.md`. Each project has one Markdown file for its text, metadata, and homepage card; it uses the shared layout and components.
-2. Replace the example values, including `permalink: /fatigue/`, the title, authors, and description. Keep the `---` lines around the metadata. Quote text values containing punctuation such as a colon.
-3. Add images under `images/fatigue/` and update the card and optional hero image paths and their descriptive alt text.
-4. Write the page in Markdown. The `navigation` IDs must match the IDs immediately after headings, such as `{: #overview}`. Remove navigation entries for sections you do not use.
-5. For a gallery, tool, authors, or publication, uncomment its example metadata and the corresponding include near the bottom of the file. Add navigation entries for gallery or publication if desired. Delete unused examples.
-6. Set `show_on_home: true` to generate a homepage card from the same file; `home_order` controls the order among Markdown project cards. Set it to `false` to omit the card. The four existing external-project cards are still maintained in `index.html`.
-7. Run the Jekyll preview below, visit the home page and the new project URL, and check the card, images, links, and mobile layout.
+## Add a project
 
-## Preview and publish
+1. Create a descriptive folder, for example `fatigue`, and copy `_templates/project.md` to `fatigue/index.md`.
+2. Replace the example values, including `permalink: /fatigue/`, title, byline, card text, and image paths. Keep the `---` lines and quote values containing YAML punctuation such as a colon.
+3. Add project images under `images/fatigue/` and provide descriptive alt text. The hero image and journal fields may be removed if they do not apply.
+4. Write the article in Markdown. Update section headings, their IDs, and the `navigation` list together.
+5. For a gallery, tool, authors, or publication, uncomment its example metadata and the corresponding include near the bottom of the file. Add or remove navigation entries to match the displayed sections. See existing project files for examples.
+6. Set `show_on_home: true` and choose a `home_order` to show a card automatically. Set it to `false` to omit the card.
+7. Preview the site and check the project page, its homepage card, images, and links before publishing.
 
-This site requires a Jekyll build; opening the Markdown file directly or serving the source directory as static files does not render the project page. With Ruby and Bundler installed, run:
+## Preview locally
+
+The site requires a Jekyll build. Opening Markdown directly or using PyCharm's static preview server does not process the project templates. With Ruby and Bundler installed, open a terminal in the project folder:
 
 ```sh
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll serve --force_polling
 ```
 
-Open the local URL printed by Jekyll and visit `/modeling/`. To preview the default project-site URL prefix, use `bundle exec jekyll serve --baseurl /DigitalTwinWebsite` and open `/DigitalTwinWebsite/modeling/`.
+Open `http://127.0.0.1:4000/` and follow a project card. Jekyll rebuilds after saved edits; refresh the browser to see changes. `--force_polling` helps the watcher detect changes on Windows and synced folders. Stop the server with Ctrl+C. To check GitHub's project-site prefix, run `bundle exec jekyll serve --force_polling --baseurl /DigitalTwinWebsite` and open `http://127.0.0.1:4000/DigitalTwinWebsite/`.
 
-For GitHub Pages, configure **Settings → Pages → Build and deployment** to build with Jekyll (for example, **Deploy from a branch**, using the branch and root folder containing these files). If using a custom GitHub Actions deployment, its workflow must run Jekyll and deploy the generated `_site` directory. Check the Pages deployment result after pushing. The custom domain is managed in Pages settings and DNS; keep `CNAME` consistent with that configuration.
+## Publish
+
+In GitHub **Settings → Pages → Build and deployment**, select a Jekyll-capable publishing method. With **Deploy from a branch**, select the branch and root folder containing these files. A custom Actions workflow must build with Jekyll and deploy the generated `_site` directory. After pushing, check the Pages deployment and the published links. Custom-domain settings and DNS are configured separately from this repository.
