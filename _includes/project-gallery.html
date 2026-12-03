@@ -1,0 +1,13 @@
+{% if page.gallery %}
+<section class="project-section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="project-gallery">
+    {% for item in page.gallery %}
+    <figure class="gallery-diagram">
+      <img src="{{ item.image | relative_url }}" alt="{{ item.alt | escape }}" />
+      <figcaption>{{ item.caption | escape }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -75,48 +77,10 @@
       </div>
 
       <div class="projects__grid">
-        <!-- ============================================================
-             PROJECT 2: Human Digital Twin Review
-             ============================================================ -->
-        <article class="project-card">
-          <div class="project-card__image">
-            <img
-              src="images/project2.png"
-              alt="Human Digital Twin Modelling and Simulation Review"
-            />
-            <div class="project-card__overlay">
-              <span class="project-card__tag">Human Digital Twin</span>
-              <h3 class="project-card__title">
-                Building a Digital Copy of You: The Human Digital Twin
-              </h3>
-              <span class="project-card__author"
-                >Journal of Industrial Information Integration</span
-              >
-            </div>
-          </div>
-          <div class="project-card__content">
-            <p class="project-card__description">
-              A unified human digital twin model to simulate a full digital
-              replica of a human — covering data collection, AI tools, and a
-              practical five-layer framework for building Human Digital Twins.
-            </p>
-            <a
-              href="https://diim-lab.github.io/Project2_HDTModeling/"
-              target="_blank"
-              class="btn btn--link"
-            >
-              Learn more
-              <svg
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-        </article>
+        {% assign project_pages = site.pages | where: "show_on_home", true | sort: "home_order" %}
+        {% for project in project_pages %}
+          {% include project-card.html project=project %}
+        {% endfor %}
 
         <!-- ============================================================
              PROJECT 3: LightPose
@@ -291,18 +255,7 @@
           </div>
         </article>
 
-        <!-- ============================================================
-        
-             HOW TO ADD A NEW PROJECT:
-             
-             1. Copy an <article class="project-card"> block above
-             2. Paste it before this comment
-             3. Update:
-                - Tag, Title, Author, Description
-                - Image: add projectN.png to the images/ folder
-                - Link: href to the project's GitHub Pages URL
-             
-             ============================================================ -->
+        <!-- See readme.md for adding a project. -->
       </div>
     </section>
 
