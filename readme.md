@@ -45,7 +45,7 @@ The `navigation` IDs must match the IDs immediately following Markdown headings 
 
 ## Preview locally
 
-On this Windows workspace, the project-local Ruby and gems are installed under `.ruby-preview/`. Start the preview from the project folder with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/preview.ps1`, then open `http://127.0.0.1:4000/`. Press Ctrl+C to stop it.
+On this Windows computer, double-click `Preview Website.cmd` in the project folder. It starts the local Jekyll server and opens the site in your default browser. Saved changes rebuild and refresh the page automatically. Close the preview command window or press Ctrl+C when finished; the server does not start automatically at sign-in. The project-local Ruby and gems are installed under `.ruby-preview/`.
 
 The site requires a Jekyll build. Opening Markdown directly or using PyCharm's static preview server does not process the project templates. With Ruby and Bundler installed, open a terminal in the project folder:
 
