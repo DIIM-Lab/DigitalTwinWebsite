@@ -4,3 +4,6 @@ exclude:
   - Gemfile.lock
   - README.md
   - readme.md
+  - .ruby-preview
+  - scripts
+  - Preview Website.cmd
