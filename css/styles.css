@@ -858,7 +858,9 @@ section {
 
   .nav__logo { min-width: 0; }
   .nav__logo-img { height: 42px; }
-  .lab-name { font-size: 0.75rem; transform: none; }
+  /* Match the desktop optical offset to each logo's displayed height. */
+  .nav__logo .lab-name { font-size: 0.75rem; transform: translateY(5.6px); }
+  .footer__logo .lab-name { transform: translateY(8px); }
 
   .nav__links {
     width: 100%;
