@@ -1,9 +1,0 @@
-markdown: kramdown
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - README.md
-  - readme.md
-  - .ruby-preview
-  - scripts
-  - Preview Website.cmd
