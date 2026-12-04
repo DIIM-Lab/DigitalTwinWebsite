@@ -847,12 +847,28 @@ section {
     padding: 1rem;
   }
 
+  .nav__container {
+    flex-wrap: wrap;
+  }
+
   .nav__links {
-    display: none;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .nav__link {
+    display: inline-block;
+    padding: 0.5rem 0;
+  }
+
+  #projects, #contact {
+    scroll-margin-top: 10rem;
   }
 
   .hero {
-    padding: 7rem 1.5rem 3rem;
+    padding: 10rem 1.5rem 3rem;
   }
 
   .project-card__image {

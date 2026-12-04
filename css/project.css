@@ -443,12 +443,24 @@ img {
     padding: 1rem;
   }
 
+  .nav__container {
+    flex-wrap: wrap;
+  }
+
   .nav__links {
-    display: none;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .nav__link {
+    display: inline-block;
+    padding: 0.5rem 0;
   }
 
   .project-hero {
-    padding: 8rem 1.5rem 3rem;
+    padding: 10rem 1.5rem 3rem;
   }
 
   .project-content {
@@ -727,3 +739,7 @@ a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 .project-prose > .project-tool { margin-bottom: 4rem; }
 
 .project-figure { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+
+@media (max-width: 768px) {
+  .project-section, .project-prose > h2 { scroll-margin-top: 10rem; }
+}
