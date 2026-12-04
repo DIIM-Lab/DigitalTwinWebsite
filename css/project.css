@@ -82,6 +82,8 @@ img {
   width: auto;
 }
 
+.nav__toggle { display: none; }
+
 .nav__links {
   display: flex;
   gap: 2rem;
@@ -391,6 +393,10 @@ img {
   align-items: center;
 }
 
+.footer__logo .lab-name {
+  text-align: left;
+}
+
 .footer__logo-img {
   height: 60px;
   width: auto;
@@ -443,24 +449,52 @@ img {
     padding: 1rem;
   }
 
-  .nav__container {
-    flex-wrap: wrap;
-  }
+  .nav__container { gap: 0.5rem; flex-wrap: wrap; }
+  .nav--enhanced .nav__container { flex-wrap: nowrap; }
+
+  .nav__logo { min-width: 0; }
+  .nav__logo-img { height: 42px; }
+  .lab-name { font-size: 0.75rem; transform: none; }
 
   .nav__links {
     width: 100%;
-    justify-content: space-between;
     gap: 0.5rem;
-    margin-top: 0.5rem;
+    justify-content: space-between;
   }
 
-  .nav__link {
-    display: inline-block;
-    padding: 0.5rem 0;
+  .nav--enhanced .nav__toggle {
+    display: flex;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
   }
+
+  .nav__toggle span { width: 20px; height: 2px; background: #1e293b; }
+  .nav__toggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  .nav--enhanced .nav__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 0.5rem 1rem 1rem;
+    background: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  .nav--enhanced .nav__links.is-open { display: flex; flex-direction: column; gap: 0; }
+  .nav__link { display: block; padding: 0.75rem 0; }
+
 
   .project-hero {
-    padding: 10rem 1.5rem 3rem;
+    padding: 8rem 1.5rem 3rem;
   }
 
   .project-content {

@@ -63,16 +63,28 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // --------------------------------------------
-  // Mobile Menu Toggle (for future use)
-  // --------------------------------------------
+  // Enhance the mobile navigation while keeping links available without JavaScript.
   const menuToggle = document.querySelector(".nav__toggle");
-  const mobileMenu = document.querySelector(".nav__mobile-menu");
-
-  if (menuToggle && mobileMenu) {
+  const menu = document.querySelector(".nav__links");
+  if (nav && menuToggle && menu) {
+    nav.classList.add("nav--enhanced");
+    const closeMenu = () => {
+      menu.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+    };
     menuToggle.addEventListener("click", () => {
-      mobileMenu.classList.toggle("active");
-      menuToggle.classList.toggle("active");
+      const open = menu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) closeMenu(); });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+    window.addEventListener("resize", () => { if (window.innerWidth > 768) closeMenu(); });
   }
 });
