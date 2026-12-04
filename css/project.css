@@ -779,3 +779,69 @@ a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 @media (max-width: 768px) {
   .project-section, .project-prose > h2 { scroll-margin-top: 10rem; }
 }
+
+/* University and lab identity */
+.footer__logo {
+  background: transparent;
+  color: var(--text-white);
+  padding: 0.75rem 1rem;
+  gap: 0.75rem;
+}
+.footer__logo-img {
+  height: auto;
+  width: 160px;
+  max-width: 55vw;
+  filter: none;
+}
+.footer__lab-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Responsive header and footer identity */
+.nav__logo {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 0.65rem;
+}
+.nav__logo-img {
+  display: block;
+  flex: none;
+  height: 52px;
+  width: auto;
+}
+.nav__logo .lab-name {
+  max-width: 175px;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  transform: translateY(7px);
+}
+.footer__logo {
+  padding: 0;
+  gap: 0.85rem;
+}
+.footer__logo-img {
+  display: block;
+  width: 190px;
+  max-width: 55vw;
+}
+.footer__lab-name {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+@media (max-width: 768px) {
+  .nav__logo { gap: 0.45rem; }
+  .nav__logo-img { height: 38px; }
+  .nav__logo .lab-name {
+    max-width: 135px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    transform: translateY(5px);
+  }
+  .footer { padding: 2.5rem 1.25rem; }
+  .footer__logo { gap: 0.65rem; }
+  .footer__logo-img { width: 160px; }
+  .footer__lab-name { font-size: 1rem; }
+  .footer__links { gap: 0.75rem 1.5rem; }
+}
