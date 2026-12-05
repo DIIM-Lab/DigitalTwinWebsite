@@ -908,7 +908,31 @@ section {
   }
 
   .project-card__image {
-    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    height: auto;
+    min-height: 200px;
+  }
+
+  .project-card__image img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .project-card__overlay {
+    position: relative;
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .project-card__tag {
+    max-width: 100%;
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .project-card__title {
+    font-size: 1.15rem;
   }
 
   .project-card__content {
