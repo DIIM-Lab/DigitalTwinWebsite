@@ -908,24 +908,39 @@ section {
   }
 
   .project-card__image {
+    display: flex;
+    align-items: flex-end;
     height: auto;
-  }
-
-  .project-card__image::before {
-    display: none;
+    min-height: 200px;
   }
 
   .project-card__image img {
-    display: block;
-    width: 100%;
-    height: auto;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .project-card__image--motion {
+    min-height: 180px;
+  }
+
+  .project-card__image--motion img {
+    object-position: center;
+  }
+
+  .project-card__image--motion .project-card__overlay {
+    padding: 1rem;
+  }
+
+  .project-card__image--motion .project-card__title {
+    font-size: 1.05rem;
   }
 
   .project-card__overlay {
     position: relative;
     width: 100%;
     padding: 1.25rem;
-    background: #0f172a;
   }
 
   .project-card__tag {
