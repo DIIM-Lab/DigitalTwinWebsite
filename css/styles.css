@@ -908,23 +908,24 @@ section {
   }
 
   .project-card__image {
-    display: flex;
-    align-items: flex-end;
     height: auto;
-    min-height: 200px;
+  }
+
+  .project-card__image::before {
+    display: none;
   }
 
   .project-card__image img {
-    position: absolute;
-    inset: 0;
-    object-fit: contain;
-    object-position: center;
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .project-card__overlay {
     position: relative;
     width: 100%;
     padding: 1.25rem;
+    background: #0f172a;
   }
 
   .project-card__tag {
