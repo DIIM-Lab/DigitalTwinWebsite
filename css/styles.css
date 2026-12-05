@@ -917,6 +917,8 @@ section {
   .project-card__image img {
     position: absolute;
     inset: 0;
+    object-fit: contain;
+    object-position: center;
   }
 
   .project-card__overlay {
